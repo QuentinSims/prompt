@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Enhancer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Prompt Enhancer</h1>
+    </header>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="editor">Editor</button>
+      <button class="tab-btn" data-tab="templates">Templates</button>
+      <button class="tab-btn" data-tab="analyze">Analyze</button>
+      <button class="tab-btn" data-tab="snippets">Snippets</button>
+    </div>
+
+    <!-- Editor Tab -->
+    <div class="tab-content active" id="editor-tab">
+      <div class="prompt-section">
+        <label for="prompt-input">Your Prompt:</label>
+        <textarea id="prompt-input" placeholder="Paste or type your prompt here..."></textarea>
+      </div>
+
+      <div class="actions">
+        <h3>Quick Improvements:</h3>
+        <div class="improvement-buttons">
+          <button class="improve-btn" data-action="add-specificity">Add Specificity</button>
+          <button class="improve-btn" data-action="add-steps">Add Step-by-Step</button>
+          <button class="improve-btn" data-action="add-format">Define Output Format</button>
+          <button class="improve-btn" data-action="add-examples">Request Examples</button>
+          <button class="improve-btn" data-action="add-constraints">Add Constraints</button>
+        </div>
+      </div>
+
+      <div class="prompt-section">
+        <label for="enhanced-output">Enhanced Prompt:</label>
+        <textarea id="enhanced-output" readonly placeholder="Enhanced version will appear here..."></textarea>
+      </div>
+
+      <div class="action-buttons">
+        <button id="copy-btn" class="primary-btn">Copy Enhanced</button>
+        <button id="apply-btn" class="secondary-btn">Apply to Input</button>
+        <button id="save-snippet-btn" class="secondary-btn">Save as Snippet</button>
+      </div>
+    </div>
+
+    <!-- Templates Tab -->
+    <div class="tab-content" id="templates-tab">
+      <h3>Prompt Templates</h3>
+      <div class="templates-list">
+        <div class="template-card" data-template="structured">
+          <h4>Instruction-Context-Examples-Output</h4>
+          <p>Standard structured prompt with all key elements</p>
+        </div>
+        <div class="template-card" data-template="chain-of-thought">
+          <h4>Chain-of-Thought</h4>
+          <p>Request step-by-step reasoning</p>
+        </div>
+        <div class="template-card" data-template="role-based">
+          <h4>Role-Based</h4>
+          <p>Assign expert role to the AI</p>
+        </div>
+        <div class="template-card" data-template="few-shot">
+          <h4>Few-Shot Learning</h4>
+          <p>Multiple input-output examples</p>
+        </div>
+        <div class="template-card" data-template="constrained">
+          <h4>Constrained Output</h4>
+          <p>Specify exact output format (JSON, CSV, etc.)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analyze Tab -->
+    <div class="tab-content" id="analyze-tab">
+      <h3>Prompt Quality Analysis</h3>
+      <button id="analyze-btn" class="primary-btn">Analyze Current Prompt</button>
+
+      <div class="analysis-results" id="analysis-results" style="display: none;">
+        <div class="score-container">
+          <div class="score-circle">
+            <span id="score-value">0</span>
+            <span class="score-label">/100</span>
+          </div>
+        </div>
+
+        <div class="checklist">
+          <h4>Quality Checklist:</h4>
+          <ul id="checklist-items"></ul>
+        </div>
+
+        <div class="suggestions">
+          <h4>Suggestions:</h4>
+          <ul id="suggestion-items"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Snippets Tab -->
+    <div class="tab-content" id="snippets-tab">
+      <h3>Saved Snippets</h3>
+
+      <div class="snippet-search">
+        <input type="text" id="snippet-search" placeholder="Search snippets...">
+      </div>
+
+      <div class="snippets-list" id="snippets-list">
+        <p class="empty-state">No snippets saved yet. Save your first snippet from the Editor tab!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Snippet Modal -->
+  <div class="modal" id="save-snippet-modal">
+    <div class="modal-content">
+      <h3>Save Snippet</h3>
+      <input type="text" id="snippet-name" placeholder="Snippet name...">
+      <input type="text" id="snippet-tags" placeholder="Tags (comma-separated)...">
+      <div class="modal-buttons">
+        <button id="save-confirm-btn" class="primary-btn">Save</button>
+        <button id="save-cancel-btn" class="secondary-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../scripts/promptAnalyzer.js"></script>
+  <script src="../scripts/promptEnhancer.js"></script>
+  <script src="../scripts/templates.js"></script>
+  <script src="../scripts/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
